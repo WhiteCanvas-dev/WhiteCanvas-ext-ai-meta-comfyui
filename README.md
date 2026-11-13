@@ -17,15 +17,15 @@ The display and settings are the same as AI Meta — Stable Diffusion / A1111.
 
 ## Settings
 
-Change these under Settings → Extension → AI Meta — ComfyUI. The labels are shown in Japanese. Changes apply right away, without rescanning.
+Change these under Settings → Extension → AI Meta — ComfyUI. Changes apply right away, without rescanning.
 
 | Setting | What it controls | Default |
 |---|---|---|
-| Collapse long prompts (長文プロンプトを折りたたみ表示) | Shortens long prompts with a "Show more" button | Off |
-| Highlight escaped parentheses (エスケープされた括弧 \\( \\) を強調表示) | Shows literal parentheses in names, such as `artoria pendragon \(lancer\)`, in green | On |
-| Show weights as badges (重み付け構文 ( ) をバッジ表示) | When off, hides the parentheses and numbers of `(word:1.4)` | On |
-| Highlight LoRA / embeddings (LoRA/Embedding の強調表示) | When off, shows `<lora:name:0.8>` as a plain gray badge | On |
-| Show LoRA / embedding weights (LoRA/Embedding の重みをバッジ表示) | When off, hides only the `:0.8` part | On |
+| Collapse long prompts | Shortens long prompts with a "Show more" button | Off |
+| Highlight escaped parentheses \\( \\) | Shows literal parentheses in names, such as `artoria pendragon \(lancer\)`, in green | On |
+| Show weight syntax ( ) as badges | When off, hides the parentheses and numbers of `(word:1.4)` | On |
+| Highlight LoRA/Embedding | When off, shows `<lora:name:0.8>` as a plain gray badge | On |
+| Show LoRA/Embedding weights in badges | When off, hides only the `:0.8` part | On |
 
 All of these change the "Structured Data" view only. "Source Text" always shows the original.
 

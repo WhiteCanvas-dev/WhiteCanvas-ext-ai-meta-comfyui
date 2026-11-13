@@ -1,0 +1,11 @@
+{
+  "aiMetaComfyui.settings.collapse_prompt.label": "長文プロンプトを折りたたみ表示",
+  "aiMetaComfyui.settings.show_escaped_paren.label": "エスケープされた括弧 \\( \\) を強調表示",
+  "aiMetaComfyui.settings.show_escaped_paren.description": "artoria pendragon \\(lancer\\) のようにキャラクター名等に含まれる文字通りの括弧を緑で強調します（Structured Dataのみ。Source Textには影響しません）",
+  "aiMetaComfyui.settings.show_paren_weight.label": "重み付け構文 ( ) をバッジ表示",
+  "aiMetaComfyui.settings.show_paren_weight.description": "OFFにすると (word:1.4) の括弧・数値を消してフラットなバッジにします（Structured Dataのみ。Source Textには影響しません）",
+  "aiMetaComfyui.settings.show_lora_highlight.label": "LoRA/Embedding の強調表示",
+  "aiMetaComfyui.settings.show_lora_highlight.description": "OFFにすると <lora:name:0.8> を通常のグレーバッジにします（Structured Dataのみ。Source Textには影響しません）",
+  "aiMetaComfyui.settings.show_lora_weight.label": "LoRA/Embedding の重みをバッジ表示",
+  "aiMetaComfyui.settings.show_lora_weight.description": "OFFにすると <lora:name:0.8> の :0.8 部分だけ消します（Structured Dataのみ。Source Textには影響しません）"
+}
