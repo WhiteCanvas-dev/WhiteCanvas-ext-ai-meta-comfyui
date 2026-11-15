@@ -7,5 +7,6 @@
   "aiMetaComfyui.settings.show_lora_highlight.label": "LoRA/Embedding の強調表示",
   "aiMetaComfyui.settings.show_lora_highlight.description": "OFFにすると <lora:name:0.8> を通常のグレーバッジにします（Structured Dataのみ。Source Textには影響しません）",
   "aiMetaComfyui.settings.show_lora_weight.label": "LoRA/Embedding の重みをバッジ表示",
-  "aiMetaComfyui.settings.show_lora_weight.description": "OFFにすると <lora:name:0.8> の :0.8 部分だけ消します（Structured Dataのみ。Source Textには影響しません）"
+  "aiMetaComfyui.settings.show_lora_weight.description": "OFFにすると <lora:name:0.8> の :0.8 部分だけ消します（Structured Dataのみ。Source Textには影響しません）",
+  "aiMetaComfyui.manifest.description": "ComfyUI 形式の PNG メタデータ（KSampler ノードのプロンプト・モデル・生成パラメータ）を抽出し、FTS5 検索に登録します。"
 }
