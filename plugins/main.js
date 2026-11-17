@@ -150,6 +150,28 @@ function normalizeEmbeddings(text) {
     return flat.replace(/embedding:([^\s,<>()\[\]]+)/gi, '<embedding:$1>');
 }
 
+// ファイルの実寸を返す（取れなければ null）。
+// media.width / height を保存するのは別の Extension（meta-image）で、同じメディアの media-indexed は
+// Extension の間で並列に呼ばれる。media の値を当てにすると、meta-image が保存する前に読んだときに
+// 生成サイズが空になる（T204）。通常のファイルは見出しから自分で読む。
+// バーチャル子はコアが実寸を保存してから media-indexed を発火するので、media の値を使う
+function readFileSize(payload, media) {
+    if (!payload.isVirtual) {
+        try {
+            var info = app.image.readExif(payload.mediaId);
+            if (info && info.width && info.height) {
+                return { width: info.width, height: info.height };
+            }
+        } catch (e) {
+            // 読めないときは下の media の値で代える
+        }
+    }
+    if (media.width && media.height) {
+        return { width: media.width, height: media.height };
+    }
+    return null;
+}
+
 // media-indexed Hook を受けて PNG ファイルの ComfyUI メタデータを抽出・保存する
 app.hooks.register('media-indexed', function (payload) {
     if (payload.mediaType !== 'image') return;
@@ -212,12 +234,11 @@ app.hooks.register('media-indexed', function (payload) {
     if (hires.hiresSteps     !== null) meta.hiresSteps     = hires.hiresSteps;
 
     // サイズ: Hires あり → 元サイズを逆算、なし → ファイル実寸
-    var fileWidth  = media.width  || null;
-    var fileHeight = media.height || null;
-    if (fileWidth && fileHeight) {
+    var fileSize = readFileSize(payload, media);
+    if (fileSize) {
         var upscale = hires.hiresUpscale || 1;
-        meta.width  = Math.round(fileWidth  / upscale);
-        meta.height = Math.round(fileHeight / upscale);
+        meta.width  = Math.round(fileSize.width  / upscale);
+        meta.height = Math.round(fileSize.height / upscale);
     }
 
     app.aiMeta.save(payload.mediaId, meta, 'comfyui');
