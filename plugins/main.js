@@ -249,23 +249,42 @@ app.hooks.register('media-indexed', function (payload) {
         meta.negativePrompt || ''
     );
 
-    // メタデータパネルへの表示は ext_panels（is_html）経由で自分自身が担う。
-    // コア（MetadataPanel.vue）は AI プロンプト専用の UI/スキーマを一切持たない。
-    // HTML は常に同じ構造（折りたたみ用の details も含む）で生成する。
-    // 「長文プロンプトを折りたたみ表示」設定の on/off はコアが自動注入する
-    // data-ext-setting-collapse_prompt 属性 + CSS だけで切り替わるため、
-    // ここで設定値を読んで HTML を出し分ける必要はない（spec-08.md §8.3c 参照）。
-    app.metadata.set(payload.mediaId, 'panel', buildAiPromptHtml(meta, 'ComfyUI'), { isHtml: true });
+    // パネルの HTML はここでは保存しない。右パネル・ビューアーの詳細パネルが開かれたときに、
+    // 下の metadata-panel Hook が、いま保存した内容（ext_ai_prompt）から組み立てる（T206）。
+    // HTML は元のプロンプトの約 19 倍（1 枚 約 36KB）あり、1 枚ごとに保存すると DB が膨らむため
 
     console.log('[ai-meta-comfyui] 抽出完了: ' + media.filename
         + (meta.modelName ? ' (' + meta.modelName + ')' : ''));
 });
 
+// 右パネル・ビューアーの詳細パネルに出す HTML を、開かれたときに保存済みの内容から組み立てる（T206）。
+// コア（MetadataPanel.vue）は AI プロンプト専用の UI/スキーマを一切持たない。
+// HTML は常に同じ構造（折りたたみ用の details も含む）で生成する。
+// 「長文プロンプトを折りたたみ表示」設定の on/off はコアが自動注入する
+// data-ext-setting-collapse_prompt 属性 + CSS だけで切り替わるため、
+// ここで設定値を読んで HTML を出し分ける必要はない（spec-08.md §8.3c 参照）。
+app.hooks.register('metadata-panel', function (payload) {
+    if (payload.mediaType !== 'image') return null;
+    var meta = app.aiMeta.get(payload.mediaId);
+    // ext_ai_prompt は AI メタの Extension で共用なので、自分が保存したものだけを出す
+    if (!meta || meta.generator !== 'comfyui') return null;
+    return { html: buildAiPromptHtml(meta, 'ComfyUI') };
+});
+
+// 前の版までが 1 枚ごとに保存していたパネルの HTML を消す（T206）。
+// コアが裏で少しずつ消し、途中でアプリを閉じても次の起動で続けるので、頼むのは 1 回でよい
+var LEGACY_PANEL_REMOVED_KEY = 'legacy_panel_removed';
+app.hooks.register('app-started', function () {
+    if (app.storage.get(LEGACY_PANEL_REMOVED_KEY) === '1') return;
+    app.metadata.removeAll('panel');
+    app.storage.set(LEGACY_PANEL_REMOVED_KEY, '1');
+});
+
 // ─────────────────────────────────────────────────────────────
 // メタデータパネル表示用 HTML 生成
 // （旧: コア MetadataPanel.vue に直書きされていた UI をここに移植したもの。
-//   ext_panels（app.metadata.set + isHtml:true）経由でコアの汎用機構に渡すだけで、
-//   コア側は namespace・is_html を見て素通しするだけ。ai-meta-a1111 と同一実装
+//   metadata-panel Hook の戻り値としてコアの汎用機構（ext_panels）に渡すだけで、
+//   コア側は中身を見ずに素通しするだけ。ai-meta-a1111 と同一実装
 //   だが、Extension 間の共有モジュール機構が無いためそれぞれ独立に持つ）
 // ─────────────────────────────────────────────────────────────
 
@@ -539,8 +558,7 @@ function buildCopyAllText(meta) {
 }
 
 function buildAiPromptHtml(meta, generator) {
-    // CSS は manifest の panelStyle（panel.css）でコアが描画時に当てる（T159）。HTML に <style> を埋め込むと
-    // メディアごとに DB へ保存され、CSS を直しても再スキャンするまで古いままになるため
+    // CSS は manifest の panelStyle（panel.css）でコアが描画時に当てる（T159）。HTML には <style> を入れない
     var html = '<div class="meta-section__body--prompt">';
     html += '<div class="ai-generator"><span class="ai-generator__badge">' + escapeHtml(generator) + '</span>' +
         copyButtonHtml('ai-generator__copy-all', buildCopyAllText(meta), 'Copy all') + '</div>';
