@@ -8,5 +8,5 @@
   "aiMetaComfyui.settings.show_lora_highlight.description": "When OFF, <lora:name:0.8> is shown as a normal gray badge (Structured Data only; Source Text is not affected)",
   "aiMetaComfyui.settings.show_lora_weight.label": "Show LoRA/Embedding weights in badges",
   "aiMetaComfyui.settings.show_lora_weight.description": "When OFF, only the :0.8 part of <lora:name:0.8> is removed (Structured Data only; Source Text is not affected)",
-  "aiMetaComfyui.manifest.description": "Extracts ComfyUI PNG metadata (the prompt, model, and generation parameters of KSampler nodes) and adds it to full-text search."
+  "aiMetaComfyui.manifest.description": "Reads the prompt, model, and generation settings from images made with ComfyUI. Shows them in the right panel and makes them searchable."
 }

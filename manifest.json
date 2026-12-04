@@ -1,10 +1,10 @@
 {
   "id": "ai-meta-comfyui",
   "name": "AI Meta — ComfyUI",
-  "description": "ComfyUI 形式の PNG メタデータ（KSampler ノードのプロンプト・モデル・生成パラメータ）を抽出し、FTS5 検索に登録します。",
+  "description": "ComfyUI で作った画像から、プロンプト・モデル・生成の設定を読み取ります。右パネルに出て、検索もできます。",
   "descriptionKey": "aiMetaComfyui.manifest.description",
   "author": "WhiteCanvas Dev",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "minAppVersion": "0.1.0",
   "type": "plugin",
   "permissions": ["media:read", "media:write", "metadata:write"],
